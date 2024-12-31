@@ -1,1 +1,38 @@
-Test
+## Runways
+### Exit
+
+
+### Line Up
+
+## Taxing
+### Taxiways
+Regex pattern: ```[ ]*[^; \\n]+[ ]*;[ ]*[^; \\n]+(-[^; \\n]+)+([ ]*;[ ]*[0-1][ ]*(;[ ]*\\d+)?)?[ ]*;?[ ]*```  
+Pattern: ```<Taxiway Name>; <Route>; <Flag has Stands/Gate>; [<Speed>;]```
+
+Taxiway Name: Name of the Taxiway  
+Route: [Check Route section](#Route)  
+Flag has Stands/Gate: Has the Taxiway Stands or Gate?  
+  Hint: Taxiway Names can be reused, but it is only one definition with stands or gates allowed!  
+  Values: 0 for no, 1 for yes
+Speed (Optional): Taxispeed  
+  Default: 20  
+
+### Stands or Gates
+Regex pattern: ```[ ]*(Stand|Gate)[ ]*;[ ]*[^; \\n]+[ ]*;[ ]*[^; \\n]+(-[^; \\n]+)+([ ]*;[ ]*[0-1][ ]*(;[ ]*\\d+)?)?[ ]*;?[ ]*```  
+Pattern: ```<Stand|Gate>; <Stand/Gate Name>; <Route>; <Taxiout>; [<Speed>;]```
+
+Stand|Gate: Use "Stand" or "Gate", this is used for the naming in the Direct Taxi Routing menu "S<Gate/Stand Name>" for "Stand" and "G<Gate/Stand Name>" for "Gate"
+Stand/Gate Name: Stand/Gate Name/Number   
+Route: [Check Route section](#Route)  
+Taxiout: Is the Stand/Gate a Taxiout position?  
+  Hint: Errors are shown, if
+    - a Taxiout is found, and the flag is 0  
+    - no Taxiout is found and the flag is 1
+  Values: 0 for no, 1 for yes
+Speed (Optional): Taxispeed  
+  Default: 10  
+
+### Taxiout
+
+
+## Route
