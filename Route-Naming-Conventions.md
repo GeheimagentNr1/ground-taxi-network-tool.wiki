@@ -33,6 +33,12 @@ Speed (Optional): Taxispeed
   Default: 10  
 
 ### Taxiout
+Regex pattern: ```[ ]*Taxiout[ ]*;[ ]*[^; \\n]+[ ]*;[ ]*[^; \\n]+[ ]*;[ ]*[^; \\n]+(-[^; \\n]+)+([ ]*;[ ]*\\d+)?[ ]*;?[ ]*```  
+Pattern: ```Taxiout; <Stand/Gate Name>; <Route>; [<Speed>;]```
 
+Stand/Gate Name: Stand/Gate Name/Number of the Taxiout   
+Route: [Check Route section](#Route)  
+Speed (Optional): Taxispeed  
+  Default: 10  
 
 ## Route
