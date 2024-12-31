@@ -32,11 +32,11 @@ Speed (Optional): Taxispeed
 ## Taxing
 ### Taxiways
 Regex pattern: ```[ ]*[^; \\n]+[ ]*;[ ]*[^; \\n]+(-[^; \\n]+)+([ ]*;[ ]*[0-1][ ]*(;[ ]*\\d+)?)?[ ]*;?[ ]*```  
-Pattern: ```<Taxiway Name>; <Route>; <Flag has Stands/Gate>; [<Speed>;]```  
+Pattern: ```<Taxiway Name>; <Route>; <Flag has Stands/Gate/Taxiout>; [<Speed>;]```  
 
 Taxiway Name: Name of the Taxiway  
 Route: [Check Route section](#Route)  
-Flag has Stands/Gate: Has the Taxiway Stands or Gate?  
+Flag has Stands/Gate/Taxiout: Has the Taxiway Stands, Gates or Taxiouts?  
   Hint: Taxiway Names can be reused, but it is only one definition with stands or gates allowed!  
   Values: 0 for no, 1 for yes  
 Speed (Optional): Taxispeed  
@@ -49,6 +49,7 @@ Pattern: ```<Stand|Gate>; <Stand/Gate Name>; <Route>; <Taxiout>; [<Speed>;]```
 Stand|Gate: Use "Stand" or "Gate", this is used for the naming in the Direct Taxi Routing menu "S<Gate/Stand Name>" for "Stand" and "G<Gate/Stand Name>" for "Gate"  
 Stand/Gate Name: Stand/Gate Name/Number   
 Route: [Check Route section](#Route)  
+  Special Conditions: The route contains only the "Stand/Gate Name" and "Taxiway Names" and optional "_" empty names. The points with the taxiway names are automatically added to the taxiway and the crossings are generated like this.  
 Taxiout: Is the Stand/Gate a Taxiout position?  
   Hint: Errors are shown, if  
     - a Taxiout is found, and the flag is 0  
@@ -63,7 +64,14 @@ Pattern: ```Taxiout; <Stand/Gate Name>; <Route>; [<Speed>;]```
 
 Stand/Gate Name: Stand/Gate Name/Number of the Taxiout   
 Route: [Check Route section](#Route)  
+  Special Conditions: The route contains only the "Stand/Gate Name" and "Taxiway Names" and optional "_" empty names. The points with the taxiway names are automatically added to the taxiway and the crossings are generated like this.  
 Speed (Optional): Taxispeed  
   Default: 10  
 
 ## Route
+The route is a concatenation of Crossing Names and dashes.  
+The Crossing Names are used to automatically connect the taxiway, exits and line-ups by using the first found coordinate everywhere where the name is used.  
+In case of Taxiouts and Gates/Stands only the Stand/Gate Name as target point and taxiway names are used. The points with the taxiway names are automatically added to the taxiways to connect them. Not need to define each crossing between Taxiway and Gate/Stand/Taxiout for the Taxiouts.  
+Hint: This adds the effect, that you don't need to make the taxiways with Gates/Stands/Taxiouts perfectly detailed, because they're details from the automatically added Gate/Stand/Taxiout Crossing Points.  
+A route has to have at least 2 Crossing Names. In this case, the first and the last point are the crossing, even if the path has more than 2 points.  
+If a route has move than 2 Crossing Names, there has to be a Crossing Name for each point in the path. If a point does not have a crossing, use underscore (_) to make the point as a point without crossing.  
