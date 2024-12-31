@@ -2,7 +2,7 @@ Welcome to the ground-taxi-network-tool wiki!
 
 This documents how to use this tool.
 
-1.) Draw the Ground Layout Network in, for example Google Earth, and name the route following the naming convention and export it as a kml File.
+1.) Draw the Ground Layout Network in, for example Google Earth, and name the route following the [[naming convention|Route-Naming-Conventions]] and export it as a kml File.
 2.) Go to the config/application.yml and edit the following values
   - app.inputKmlFile: set the path of the exported kml file
   - app.processedKmlFile: Set the path, where the result Ground Layout Network as kml shall be saved
