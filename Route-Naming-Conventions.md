@@ -1,20 +1,33 @@
 ## Runways
 ### Exit
 This is only the part of the holding point to the point where aircraft shall hold after vacating the runway.  
+The line-ups and exits will be combined for the defined line-ups/exits.  
 
 Regex pattern: ```[ ]*Exit[ ]*;[ ]*[0-3][0-9]([ ]*,[ ]*[0-3][0-9])*[ ]*;[ ]*[0-3][0-9]-(LEFT|RIGHT)([ ]*,[ ]*[0-3][0-9]-(LEFT|RIGHT))*[ ]*;[ ]*[^; \\n]+[ ]*;[ ]*[^; \\n]+(-[^; \\n]+)+([ ]*;[ ]*\\d+)?[ ]*;?[ ]*```  
-Pattern: ```Exit; <Line-Ups>; <Exits>; <Name>; <Route>; [<Speed>;]```  
+Pattern: ```Exit; <Line Up Runways>; <Exit Runways>; <Intersection Name>; <Route>; [<Speed>;]```  
 
-Line-Ups: Runway identifiers separated by commas  
+Line Up Runways: Runway identifiers separated by commas  
   for example, "05, 23"  
-Exits: Runway identifiers concatenated with a dash and LEFT or RIGHT defining if the exit is to the left or right of the runway  
+Exit Runways: Runway identifiers concatenated with a dash and LEFT or RIGHT defining if the exit is to the left or right of the runway  
   for example, "05-RIGHT, 23-LEFT  
-Stand/Gate Name: Stand/Gate Name/Number of the Taxiout  
+Intersection Name: Name of the Exit/Intersection  
 Route: [Check Route section](#Route)  
 Speed (Optional): Taxispeed  
   Default: 10  
 
 ### Line Up
+The part from the holding point to the point on the runway.  
+
+Regex pattern: ```[ ]*LU[ ]*;[ ]*[0-3][0-9][ ]*;[ ]*[0-3][0-9][ ]*;[ ]*[^; \\n]+[ ]*;[ ]*[^; \\n]+(-[^; \\n]+)+" +
+			"([ ]*;[ ]*\\d+)?[ ]*;?[ ]*```  
+Pattern: ```LU; <Line Up Runway>; <Exit Runway>; <Intersection Name>; <Route>; [<Speed>;]```  
+
+Line Up Runway: Runway identifier for which the Route is a line-up  
+Exit Runway: Runway identifier for which the Route is an exit  
+Intersection Name: Name of the Line-Up/Intersection
+Route: [Check Route section](#Route)  
+Speed (Optional): Taxispeed  
+  Default: 10  
 
 ## Taxing
 ### Taxiways
