@@ -75,3 +75,4 @@ In case of Taxiouts and Gates/Stands only the Stand/Gate Name as target point an
 Hint: This adds the effect, that you don't need to make the taxiways with Gates/Stands/Taxiouts perfectly detailed, because they're details from the automatically added Gate/Stand/Taxiout Crossing Points.  
 A route has to have at least 2 Crossing Names. In this case, the first and the last point are the crossing, even if the path has more than 2 points.  
 If a route has move than 2 Crossing Names, there has to be a Crossing Name for each point in the path. If a point does not have a crossing, use underscore (_) to make the point as a point without crossing.  
+If one end of the Taxiway end without a connection or a line-up ends on the runway, use END a Crossing Name.
