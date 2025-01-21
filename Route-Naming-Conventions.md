@@ -43,7 +43,7 @@ Speed (Optional): Taxispeed
 
 ### Stands or Gates
 Regex pattern: ```[ ]*(Stand|Gate)[ ]*;[ ]*[^; \\n]+[ ]*;[ ]*[^; \\n]+(-[^; \\n]+)+([ ]*;[ ]*[0-1][ ]*(;[ ]*\\d+)?)?[ ]*;?[ ]*```  
-Pattern: ```<Stand|Gate>; <Stand/Gate Name>; <Route>; <Taxiout>; [<Speed>;]```  
+Pattern: ```<Stand|Gate>; <Stand/Gate Name>; <Route>; [<Taxiout>; [<Speed>;]]```  
 
 Stand|Gate: Use "Stand" or "Gate", this is used for the naming in the Direct Taxi Routing menu "S<Gate/Stand Name>" for "Stand" and "G<Gate/Stand Name>" for "Gate"  
 Stand/Gate Name: Stand/Gate Name/Number   
